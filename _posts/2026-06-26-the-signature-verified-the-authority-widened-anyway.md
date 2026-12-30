@@ -385,8 +385,8 @@ untrusted.
 
 ## See it in your terminal
 
-If you run `cargo test -p picket-core serde_boundary -- --nocapture`, here's
-what prints — the attack and the defense, step by step, with no editing:
+If you run `cargo test -p picket-core serde_boundary -- --nocapture`, here are
+the five steps printed by the test — the attack and the defense, step by step:
 
 ```
 ╔════════════════════════════════════════════════════════════╗

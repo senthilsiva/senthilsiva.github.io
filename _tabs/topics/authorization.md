@@ -48,7 +48,7 @@ These posts apply capability-based authorization specifically to AI agents:
 ## Related code
 
 - **[Picket](https://github.com/senthil1216/picket-core)** ([crates.io](https://crates.io/crates/picket)) — Biscuit-token-based capability library and reference runtime for AI agent tool calls (formerly Warden).
-- **[Capsule](https://github.com/senthil1216/capsule)** — MCP gateway combining capability boundaries with content taint tracking.
+- **[Capsule](https://github.com/senthil1216/mcp-capsule)** — MCP gateway combining capability boundaries with content taint tracking.
 
 ## Related topics
 

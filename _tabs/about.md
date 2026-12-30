@@ -41,7 +41,7 @@ This site is the home for longer-form technical writing on these topics — and 
 ## Projects
 
 - **[Picket](https://github.com/senthil1216/picket-core)** ([crates.io](https://crates.io/crates/picket)) — Capability-based authorization for AI agent tool calls (formerly Warden). Rust, Biscuit tokens, structural authority boundaries.
-- **[Capsule](https://github.com/senthil1216/capsule)** — An MCP capability gateway combining sandbox boundaries with content-based taint tracking.
+- **[Capsule](https://github.com/senthil1216/mcp-capsule)** — An MCP capability gateway combining sandbox boundaries with content-based taint tracking.
 
 ## Recommended reading
 

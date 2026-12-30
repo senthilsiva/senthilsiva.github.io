@@ -14,7 +14,7 @@ This site hosts longer-form posts on:
 - Rust, runtime boundaries, and agentic systems
 - Related work in OAuth, cloud infrastructure, and application security
 
-See the [About](/about) page for more background and the current focus on [Warden](https://github.com/senthil1216/attenuate-agent), a Rust reference runtime for strict, auditable limits on agent tool calls.
+See the [About](/about) page for more background and the current focus on [Picket](https://github.com/senthil1216/picket-core) (formerly Warden; [`picket`](https://crates.io/crates/picket) on crates.io), a Rust capability-authorization library and reference runtime for strict, auditable limits on agent tool calls.
 
 ## Local development
 

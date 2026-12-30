@@ -41,7 +41,7 @@ Start here and read through. Each post builds on the previous one.
 ## Related code
 
 - **[Picket](https://github.com/senthil1216/picket-core)** ([crates.io](https://crates.io/crates/picket)) — Rust capability-authorization library and reference runtime enforcing strict, auditable authority limits on agent tool calls via Biscuit tokens (formerly Warden).
-- **[Capsule](https://github.com/senthil1216/capsule)** — MCP capability gateway with sandbox boundaries + content-based taint tracking.
+- **[Capsule](https://github.com/senthil1216/mcp-capsule)** — MCP capability gateway with sandbox boundaries + content-based taint tracking.
 
 ## Related topics
 
