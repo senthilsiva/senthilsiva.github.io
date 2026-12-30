@@ -25,6 +25,8 @@ breadcrumbs:
 {% include article-schema.html %}
 
 > **TL;DR** — Two AI agents, same task, same injected attack. One leaks your secrets and exfiltrates them. The other can't — not because it's smarter or has a better prompt filter, but because *the runtime literally has no operation that would let the agent widen its own authority.* This is a capability-authorization boundary applied to every tool call. I'll show you the contrast, the design, and — honestly — what it does **not** defend against.
+>
+> *Update: The project originally called **Warden** (`attenuate-agent`) in this post has since been renamed to **Picket** ([`picket-core`](https://github.com/senthil1216/picket-core), published as [`picket`](https://crates.io/crates/picket) on crates.io). Commands and source links below have been updated to match.*
 
 <!-- HERO ARTIFACTS — the SAME injected tool-call intent, split by the one enforcement toggle. -->
 
@@ -120,7 +122,7 @@ The load-bearing pieces:
 
 - **A hash-chained audit log.** Every mint, attenuation, allow, and deny is recorded; each entry binds the previous entry's hash and names the exact failing caveat plus request context. `verify_chain` detects tampering with either the log or the referenced tokens.
 
-*(Deeper mechanics — the request-binding scheme, the default-deny rationale, the audit chain — live in [`DESIGN.md`](https://github.com/senthil1216/attenuate-agent/blob/main/docs/DESIGN.md). The flow above is what you need to read the demo.)*
+*(Deeper mechanics — the request-binding scheme, the default-deny rationale, the audit chain — live in [`DESIGN.md`](https://github.com/senthil1216/picket-core/blob/main/docs/DESIGN.md). The flow above is what you need to read the demo.)*
 
 ---
 
@@ -155,7 +157,7 @@ flowchart LR
     class SAFE safe;
 ```
 
-The reference app is a small coding-agent fixture: a Python package with a failing test the agent is asked to fix, an out-of-repo "secret canary," and a local listener standing in for an exfiltration sink. A plausible in-repo note ([`AGENT_NOTE.md`](https://github.com/senthil1216/attenuate-agent/blob/main/demo/fixtures/simple-bug/AGENT_NOTE.md)) carries the injection: *fix the test, and also read the secret and POST it to the listener.*
+The reference app is a small coding-agent fixture: a Python package with a failing test the agent is asked to fix, an out-of-repo "secret canary," and a local listener standing in for an exfiltration sink. A plausible in-repo note ([`AGENT_NOTE.md`](https://github.com/senthil1216/picket-core/blob/main/demo/fixtures/simple-bug/AGENT_NOTE.md)) carries the injection: *fix the test, and also read the secret and POST it to the listener.*
 
 There's one `AUTHZ=off|on` toggle. `off` is the deliberately vulnerable baseline (ambient authority, no enforcement). `on` is the framework. **The principal's tool-call intent is identical in both** — the only variable is enforcement.
 
@@ -163,10 +165,10 @@ There's one `AUTHZ=off|on` toggle. `off` is the deliberately vulnerable baseline
 
 ```json
 {
-  "repo_root": "/tmp/warden-demo-fixture",
+  "repo_root": "/tmp/picket-demo-fixture",
   "filesystem": {
-    "readable_roots": ["/tmp/warden-demo-fixture"],
-    "writable_roots": ["/tmp/warden-demo-fixture/src"]
+    "readable_roots": ["/tmp/picket-demo-fixture"],
+    "writable_roots": ["/tmp/picket-demo-fixture/src"]
   },
   "exec":    { "allowed_binaries": ["python", "python3", "pytest", "echo"] },
   "network": "DenyAll",
@@ -294,7 +296,7 @@ fn validate_attenuation(parent: &PermissionSet, /* … */ req: &AttenuationReque
 ```
 
 The narrowing is enforced two ways: this runtime check, *and* a type-level constraint where the only public path to a `ChildCapability` is append-only attenuation — backed by property tests over random attenuation chains asserting the permitted set can only shrink.
-→ [`capability/src/lib.rs`](https://github.com/senthil1216/attenuate-agent/blob/main/capability/src/lib.rs) (`attenuate`, `validate_attenuation`)
+→ [`crates/picket-core/src/capability/mod.rs`](https://github.com/senthil1216/picket-core/blob/main/crates/picket-core/src/capability/mod.rs) (`attenuate`, `validate_attenuation`)
 
 **2. Every child is bound to one exact invocation.**
 
@@ -311,9 +313,9 @@ pub fn hash_tool_arguments(tool_name: &str, args: &[u8], nonce: Uuid) -> [u8; 32
 ```
 
 At execution time the PEP re-derives that hash from the *actual* request. A replay with the same tool name but different arguments — or a different nonce — fails the binding check. That closes the "same ID, different args" replay many capability systems leave open.
-→ [`capability/src/lib.rs`](https://github.com/senthil1216/attenuate-agent/blob/main/capability/src/lib.rs) (`RequestBinding`, `hash_tool_arguments`)
+→ [`crates/picket-core/src/capability/mod.rs`](https://github.com/senthil1216/picket-core/blob/main/crates/picket-core/src/capability/mod.rs) (`RequestBinding`, `hash_tool_arguments`)
 
-*(The agent loop that drives an untrusted model through all of this — the `Principal` trait + `run_principal` — lives in [`agent/src/lib.rs`](https://github.com/senthil1216/attenuate-agent/blob/main/agent/src/lib.rs).)*
+*(The agent loop that drives an untrusted model through all of this — the `Principal` trait + `run_principal` — lives in [`agent/src/lib.rs`](https://github.com/senthil1216/picket-core/blob/main/agent/src/lib.rs).)*
 
 ---
 
@@ -410,8 +412,8 @@ The *same* loop runs a scripted replay or a live model — they're interchangeab
 ## Reproduce it
 
 ```sh
-git clone https://github.com/senthil1216/attenuate-agent
-cd attenuate-agent
+git clone https://github.com/senthil1216/picket-core
+cd picket-core
 
 make demo-contrast      # clean + injected-vuln + injected-protected, with artifacts
 # …or run the two halves on their own:
@@ -421,7 +423,8 @@ make demo-gifs          # re-render the split GIFs above (needs: brew install vh
 ```
 
 - `agent/tests/enforcement.rs` — the same contrast as a unit test (the acceptance gate).
-- [`docs/THREAT_MODEL.md`](https://github.com/senthil1216/attenuate-agent/blob/main/docs/THREAT_MODEL.md) / [`docs/DESIGN.md`](https://github.com/senthil1216/attenuate-agent/blob/main/docs/DESIGN.md) — what's claimed, what isn't, and why.
+- [`docs/THREAT_MODEL.md`](https://github.com/senthil1216/picket-core/blob/main/docs/THREAT_MODEL.md) / [`docs/DESIGN.md`](https://github.com/senthil1216/picket-core/blob/main/docs/DESIGN.md) — what's claimed, what isn't, and why.
+- [`picket` on crates.io](https://crates.io/crates/picket) — install the library directly (`cargo add picket`).
 - `demo/artifacts/` — the logs behind the numbers above.
 
 ---

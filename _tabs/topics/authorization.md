@@ -23,7 +23,7 @@ Traditional authorization uses **ambient authority**: once you authenticate, you
 | **Attenuation** | Capabilities can be *narrowed* but not widened. A parent capability can be restricted to a subset of paths or operations, creating a child with strictly less authority. |
 | **Ambient vs. capability authority** | Ambient authority: "you're logged in, so you can do everything." Capability authority: "here's a token that lets you read exactly these 3 files." |
 | **OAuth 2.0 device grant** | How input-constrained devices (TVs, CLIs, IoT) obtain tokens by borrowing a second device's browser for consent. Security depends entirely on binding approval to device. |
-| **Biscuit tokens** | Cryptographic capability tokens supporting logic-based attenuation (Datalog policies). Used in Warden to encode agent tool-call permissions. |
+| **Biscuit tokens** | Cryptographic capability tokens supporting logic-based attenuation (Datalog policies). Used in Picket (formerly Warden) to encode agent tool-call permissions. |
 
 ## Articles
 
@@ -47,7 +47,7 @@ These posts apply capability-based authorization specifically to AI agents:
 
 ## Related code
 
-- **[Warden](https://github.com/senthil1216/attenuate-agent)** — Biscuit-token-based capability runtime for AI agent tool calls.
+- **[Picket](https://github.com/senthil1216/picket-core)** ([crates.io](https://crates.io/crates/picket)) — Biscuit-token-based capability library and reference runtime for AI agent tool calls (formerly Warden).
 - **[Capsule](https://github.com/senthil1216/capsule)** — MCP gateway combining capability boundaries with content taint tracking.
 
 ## Related topics

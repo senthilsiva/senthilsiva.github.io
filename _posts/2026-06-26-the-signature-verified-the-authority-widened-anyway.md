@@ -42,14 +42,14 @@ architectural decision that fixes it. You don't need to be a security engineer
 to follow along — if you've ever serialized an object to JSON and read it back,
 you already have all the intuition you need.
 
-> **Every code snippet below is real and runnable.** Clone the repo and run
-> `cargo run -p warden-pep --example serde_boundary_attack` to watch the attack
-> and the defense play out in your terminal.
+> **Every code snippet below is real and runnable.** Clone [`picket-core`](https://github.com/senthil1216/picket-core)
+> (formerly Warden) and run `cargo test -p picket-core serde_boundary -- --nocapture`
+> to watch the attack and the defense play out in your terminal.
 
 
 ## The one-minute background
 
-I'm building [a system called Warden](https://github.com/senthil1216/attenuate-agent)
+I'm building [Picket](https://github.com/senthil1216/picket-core) (originally named Warden; [`picket`](https://crates.io/crates/picket) on crates.io)
 that lets an AI agent touch your filesystem, run commands, and make network
 calls — but only within a **capability** that says exactly what it's allowed to
 do. Think of a capability like a valet key for a car: it starts the engine, but
@@ -385,7 +385,7 @@ untrusted.
 
 ## See it in your terminal
 
-If you run `cargo run -p warden-pep --example serde_boundary_attack`, here's
+If you run `cargo test -p picket-core serde_boundary -- --nocapture`, here's
 what prints — the attack and the defense, step by step, with no editing:
 
 ```
@@ -456,7 +456,8 @@ crosses a boundary in production.
 
 ---
 
-*The code for all of this is [open and commented](https://github.com/senthil1216/attenuate-agent),
+*The code for all of this is [open and commented](https://github.com/senthil1216/picket-core)
+(and published on [crates.io](https://crates.io/crates/picket)),
 including the regression test that fails closed on the exact attack described
 above. If you're building agent infrastructure, I'd love to hear how you're
 handling the boundary between "what we signed" and "what we decided on."*
