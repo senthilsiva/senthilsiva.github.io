@@ -34,14 +34,14 @@ order: 4
 
 I write about **security**, **authorization**, **AI agents**, and the systems challenges that come with powerful but untrusted components.
 
-My focus is on **structural** approaches: capability-based authorization, attenuable tokens, runtime boundaries, and designs where certain classes of harm become *unrepresentable* rather than merely unlikely. I'm the author of [Warden](https://github.com/senthil1216/attenuate-agent), a Rust-based reference runtime that enforces strict, auditable authority limits on agent tool calls.
+My focus is on **structural** approaches: capability-based authorization, attenuable tokens, runtime boundaries, and designs where certain classes of harm become *unrepresentable* rather than merely unlikely. I'm the author of [Picket](https://github.com/senthil1216/picket-core) (formerly Warden; [`picket`](https://crates.io/crates/picket) on crates.io), a Rust capability-authorization library and reference runtime that enforces strict, auditable authority limits on agent tool calls.
 
 This site is the home for longer-form technical writing on these topics — and related work in Rust, infrastructure, and application security.
 
 ## Projects
 
-- **[Warden](https://github.com/senthil1216/attenuate-agent)** — A capability-secure runtime for AI agent tool calls. Rust, Biscuit tokens, structural authority boundaries.
-- **[Capsule](https://github.com/senthil1216/capsule)** — An MCP capability gateway combining sandbox boundaries with content-based taint tracking.
+- **[Picket](https://github.com/senthil1216/picket-core)** ([crates.io](https://crates.io/crates/picket)) — Capability-based authorization for AI agent tool calls (formerly Warden). Rust, Biscuit tokens, structural authority boundaries.
+- **[Capsule](https://github.com/senthil1216/mcp-capsule)** — An MCP capability gateway combining sandbox boundaries with content-based taint tracking.
 
 ## Recommended reading
 
